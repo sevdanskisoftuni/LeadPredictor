@@ -79,9 +79,9 @@
     .chart-gridline { stroke: rgb(255 255 255 / 17%); stroke-width: 1; }
     .chart-axis-text { fill: rgb(255 255 255 / 86%); font-family: inherit; font-size: 10px; }
     .chart-month-text { fill: #fff; font-family: inherit; font-size: 11px; font-weight: 600; }
-    .prospect-bar { fill: #fff; fill-opacity: .31; transition: width 420ms cubic-bezier(.2,.7,.25,1); }
-    .lead-bar { fill: #fff; fill-opacity: .67; transition: width 420ms cubic-bezier(.2,.7,.25,1); }
-    .customer-bar { fill: #fff; fill-opacity: .97; transition: width 420ms cubic-bezier(.2,.7,.25,1); }
+    .prospect-bar { fill: #fff; fill-opacity: 1; transition: width 420ms cubic-bezier(.2,.7,.25,1); }
+    .lead-bar { fill: #ffe58a; fill-opacity: 1; transition: width 420ms cubic-bezier(.2,.7,.25,1); }
+    .customer-bar { fill: #9caf62; fill-opacity: 1; transition: width 420ms cubic-bezier(.2,.7,.25,1); }
     .chart-hit-area { fill: transparent; cursor: crosshair; }
     .chart-hit-area:focus { outline: none; }
     .chart-hit-area:focus-visible { stroke: #fff; stroke-width: 1.5; }
@@ -230,9 +230,9 @@
           <span class="month-count" id="month-count">6 months</span>
         </div>
         <div class="chart-legend" aria-label="Chart legend">
-          <span class="legend-item"><span class="legend-swatch" style="background:rgb(255 255 255 / 38%)"></span>Prospects</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:rgb(255 255 255 / 72%)"></span>Leads</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#fff"></span>Customers</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#fff"></span>Prospects</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ffe58a"></span>Leads</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#9caf62"></span>Customers</span>
         </div>
         <div class="chart-frame">
           <svg id="growth-chart" viewBox="0 0 620 212" role="img" aria-label="Cumulative monthly prospects, leads, and customers">
