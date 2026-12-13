@@ -226,7 +226,6 @@
             <select class="control" id="language" aria-label="Language">
               <option value="en" data-i18n="english">English</option>
               <option value="bg" data-i18n="bulgarian">Bulgarian</option>
-              <option value="de" data-i18n="german">German</option>
             </select>
           </div>
           <div class="field">
@@ -411,7 +410,6 @@
           language: "Language",
           english: "English",
           bulgarian: "Bulgarian",
-          german: "German",
           currency: "Currency",
           campaignStart: "Campaign start",
           campaignEnd: "Campaign end",
@@ -461,7 +459,6 @@
           language: "Език",
           english: "Английски",
           bulgarian: "Български",
-          german: "Немски",
           currency: "Валута",
           campaignStart: "Начало на кампанията",
           campaignEnd: "Край на кампанията",
@@ -500,56 +497,6 @@
           pdfOrderValue: "Средна с-ст на поръчка",
           pdfLeadRate: "Процент отговорили потенциални клиенти",
           pdfProspectRate: "Процент отговорили потенциални клиенти"
-        },
-        de: {
-          brandCaption: "Planen Sie Ihre Kampagne mit Zuversicht",
-          liveForecast: "Live-Prognose",
-          exportPdf: "PDF exportieren",
-          exportPdfAria: "Daten als PDF exportieren",
-          campaignInputs: "Kampagnenparameter",
-          campaignDescription: "Ziele und Kampagnenzeitraum festlegen.",
-          language: "Sprache",
-          english: "Englisch",
-          bulgarian: "Bulgarisch",
-          german: "Deutsch",
-          currency: "Währung",
-          campaignStart: "Kampagnenstart",
-          campaignEnd: "Kampagnenende",
-          totalRevenue: "Gesamtumsatz",
-          averageOrderValue: "Durchschnittlicher Bestellwert",
-          growthForecast: "Monatliche Wachstumsprognose",
-          growthDescription: "Kumulierte Ziele für Ihre Kampagne.",
-          prospects: "Potenzielle Kunden",
-          leads: "Potenzielle Kunden",
-          customers: "Kunden",
-          peopleCumulative: "Personen (kumuliert)",
-          conversionAssumptions: "Conversion-Annahmen",
-          conversionDescription: "Passen Sie die Funnel-Quoten an, um die Ziele zu sehen.",
-          leadResponseRate: "Antwortquote der potenziellen Kunden",
-          prospectResponseRate: "Kontaktanfrage-Quote",
-          campaignTargets: "Ihre Kampagnenziele",
-          targetsDescription: "Erforderlich zum Erreichen Ihres Umsatzziels",
-          peopleToReach: "zu erreichende Personen",
-          qualifiedProspects: "qualifizierte potenzielle Kunden",
-          toHitRevenueGoal: "zum Erreichen des Umsatzziels",
-          footnote: "Ziele werden auf ganze Personen aufgerundet. Monatsziele werden gleichmäßig über die Kampagne verteilt.",
-          month: "Monat",
-          months: "Monate",
-          cumulative: "kumuliert",
-          chartSummaryNotice: "Die Ergebnisse werden gekürzt angezeigt. Laden Sie die PDF-Datei für alle Monatswerte herunter.",
-          chartAria: "Kumulierte monatliche potenzielle Kunden und Kunden",
-          pdfTitle: "Bericht zur Kampagnenprognose",
-          pdfPeriod: "Kampagnenzeitraum",
-          pdfSummary: "Zusammenfassung der Kampagne",
-          pdfMonthlySummary: "Monatliche Prognosezusammenfassung",
-          pdfMonth: "Monat",
-          pdfAssumptions: "Conversion-Annahmen",
-          pdfGoals: "Kampagnenziele",
-          pdfGenerated: "Erstellt",
-          pdfRevenue: "Gesamtumsatz",
-          pdfOrderValue: "Durchschnittlicher Bestellwert",
-          pdfLeadRate: "Antwortquote der potenziellen Kunden",
-          pdfProspectRate: "Kontaktanfrage-Quote"
         }
       };
 
@@ -561,8 +508,7 @@
           if (copy[key]) element.textContent = copy[key];
         });
         byId("export-pdf").setAttribute("aria-label", copy.exportPdfAria);
-        const localeByLanguage = { en: "en-US", bg: "bg-BG", de: "de-DE" };
-        countFormatter = new Intl.NumberFormat(localeByLanguage[language] || "en-US", { maximumFractionDigits: 0 });
+        countFormatter = new Intl.NumberFormat(language === "bg" ? "bg-BG" : "en-US", { maximumFractionDigits: 0 });
         chart.setAttribute("aria-label", copy.chartAria);
       }
 
@@ -758,19 +704,17 @@
         const prospects = Math.ceil((leads * 100) / prospectRate);
         const months = elapsedMonths(inputs.startDate.value, inputs.endDate.value);
         const symbol = currencySymbols[inputs.currency.value] || "$";
-        const dateLocale = language === "bg" ? "bg-BG" : language === "de" ? "de-DE" : "en-US";
+        const dateLocale = language === "bg" ? "bg-BG" : "en-US";
         const formatDate = (value) => new Intl.DateTimeFormat(dateLocale, {
           year: "numeric",
           month: "2-digit",
           day: "2-digit"
         }).format(new Date(`${value}T12:00:00`));
         const formatValue = (value) => countFormatter.format(value);
-        const monthLabel = language === "bg" ? "Месец" : language === "de" ? "Monat" : "Month";
+        const monthLabel = language === "bg" ? "Месец" : "Month";
         const exportName = language === "bg"
           ? "Прогноза-на-кампанията.pdf"
-          : language === "de"
-            ? "LeadPredictor-Kampagnenbericht.pdf"
-            : "LeadPredictor-campaign.pdf";
+          : "LeadPredictor-campaign.pdf";
 
         try {
           if (!window.jspdf?.jsPDF) throw new Error("PDF library unavailable");
