@@ -193,7 +193,6 @@
             <select class="control" id="currency">
               <option value="USD">$ US Dollar</option>
               <option value="EUR">€ Euro</option>
-              <option value="BGN">лв. BGN</option>
             </select>
           </div>
           <div class="field">
@@ -335,7 +334,7 @@
         prospectRate: byId("prospect-rate")
       };
       let countFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
-      const currencySymbols = { USD: "$", EUR: "€", BGN: "лв." };
+      const currencySymbols = { USD: "$", EUR: "€" };
       const numberAnimations = new Map();
       const chart = byId("growth-chart");
       const tooltip = byId("chart-tooltip");
@@ -389,7 +388,7 @@
           campaignStart: "Начало на кампанията",
           campaignEnd: "Край на кампанията",
           totalRevenue: "Общ приход",
-          averageOrderValue: "Средна стойност на поръчка",
+          averageOrderValue: "Средна с-ст на поръчка",
           growthForecast: "Месечна прогнозна динамика",
           growthDescription: "Натрупани цели през цялата кампания.",
           prospects: "Потенциални клиенти",
