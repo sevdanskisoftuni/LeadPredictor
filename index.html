@@ -43,6 +43,10 @@
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 27px; }
     .topbar-actions { display: flex; align-items: center; gap: 8px; }
     .chart-export-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .chart-heading-actions { display: flex; align-items: center; gap: 8px; }
+    .chart-status-area { min-height: 48px; margin-top: 2px; display: flex; align-items: flex-end; }
+    .chart-summary-notice { display: none; margin: 7px 0 0 49px; max-width: calc(100% - 49px); color: #fff3b0; font-size: 11px; font-weight: 700; line-height: 1.35; }
+    .chart-summary-notice.is-visible { display: block; }
     .export-button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 8px 11px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 999px; background: #fff; color: #2563eb; font-size: 12px; font-weight: 750; box-shadow: 0 5px 14px rgb(33 52 83 / 12%); cursor: pointer; }
     .export-button:hover { background: #f4f8ff; }
     .export-button:disabled { cursor: wait; opacity: .7; }
@@ -262,7 +266,17 @@
             <h2 id="chart-title" data-i18n="growthForecast">Monthly growth forecast</h2>
             <p data-i18n="growthDescription">Cumulative targets across your campaign.</p>
           </div>
-          <span class="month-count" id="month-count">6 months</span>
+          <div class="chart-heading-actions">
+            <div class="chart-export-actions">
+              <button class="export-button no-export" id="export-pdf" type="button" aria-label="Export data as PDF">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span data-i18n="exportPdf">Export PDF</span>
+              </button>
+            </div>
+            <span class="month-count" id="month-count">6 months</span>
+          </div>
         </div>
         <div class="chart-legend" aria-label="Chart legend">
           <span class="legend-item"><span class="legend-swatch" style="background:#fff"></span><span data-i18n="prospects">Prospects</span></span>
@@ -276,14 +290,11 @@
           </svg>
           <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite"></div>
         </div>
-        <p class="chart-axis-label" data-i18n="peopleCumulative">People (cumulative)</p>
-        <div class="chart-export-actions">
-          <button class="export-button no-export" id="export-pdf" type="button" aria-label="Export data as PDF">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span data-i18n="exportPdf">Export PDF</span>
-          </button>
+        <div class="chart-status-area">
+          <div>
+            <p class="chart-axis-label" data-i18n="peopleCumulative">People (cumulative)</p>
+            <p class="chart-summary-notice" id="chart-summary-notice" data-i18n="chartSummaryNotice"></p>
+          </div>
         </div>
       </section>
     </section>
@@ -423,6 +434,7 @@
           month: "month",
           months: "months",
           cumulative: "cumulative",
+          chartSummaryNotice: "Results are shown in a shortened view. Download the PDF for complete monthly information.",
           chartAria: "Cumulative monthly prospects, leads, and customers",
           pdfTitle: "Campaign forecast report",
           pdfPeriod: "Campaign period",
@@ -471,6 +483,7 @@
           month: "месец",
           months: "месеца",
           cumulative: "натрупано",
+          chartSummaryNotice: "Резултатите са в съкратен вид, за пълна информация изтегли в PDF",
           chartAria: "Натрупани месечни потенциални клиенти и клиенти",
           pdfTitle: "Доклад за прогнозата на кампанията",
           pdfPeriod: "Период на кампанията",
@@ -546,10 +559,19 @@
           gridMarkup += `<text class="chart-axis-text" x="${x}" y="${chartHeight - 5}" text-anchor="middle">${countFormatter.format(value)}</text>`;
         }
 
-        const rowHeight = plotHeight / months;
+        const monthNumbers = [];
+        if (months <= 12) {
+          for (let monthNumber = 1; monthNumber <= months; monthNumber += 1) monthNumbers.push(monthNumber);
+        } else {
+          for (let monthNumber = 2; monthNumber <= months; monthNumber += 2) monthNumbers.push(monthNumber);
+          if (monthNumbers[monthNumbers.length - 1] !== months) monthNumbers.push(months);
+        }
+        const rowHeight = plotHeight / monthNumbers.length;
+        const notice = byId("chart-summary-notice");
+        notice.classList.toggle("is-visible", months > 12);
         let barsMarkup = "";
-        for (let index = 0; index < months; index += 1) {
-          const monthNumber = index + 1;
+        for (let index = 0; index < monthNumbers.length; index += 1) {
+          const monthNumber = monthNumbers[index];
           const y = chartMargin.top + rowHeight * (index + 0.5);
           const monthProspects = Math.ceil((prospects * monthNumber) / months);
           const monthLeads = Math.ceil((leads * monthNumber) / months);
