@@ -237,7 +237,7 @@
           </div>
           <div class="field">
             <label for="start-date" data-i18n="campaignStart">Campaign start</label>
-            <input class="control" id="start-date" type="date" value="2026-05-08">
+            <input class="control" id="start-date" type="date">
           </div>
           <div class="field">
             <label for="end-date" data-i18n="campaignEnd">Campaign end</label>
@@ -512,6 +512,13 @@
         chart.setAttribute("aria-label", copy.chartAria);
       }
 
+      function toLocalDateValue(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
       function elapsedMonths(startValue, endValue) {
         const start = new Date(`${startValue}T12:00:00`);
         const end = new Date(`${endValue}T12:00:00`);
@@ -675,6 +682,13 @@
         input.addEventListener("input", update);
         input.addEventListener("change", update);
       });
+
+      inputs.startDate.value = toLocalDateValue(new Date());
+      if (inputs.endDate.value && inputs.endDate.value <= inputs.startDate.value) {
+        const defaultEndDate = new Date(`${inputs.startDate.value}T12:00:00`);
+        defaultEndDate.setMonth(defaultEndDate.getMonth() + 6);
+        inputs.endDate.value = toLocalDateValue(defaultEndDate);
+      }
 
       byId("export-pdf").addEventListener("click", async () => {
         const button = byId("export-pdf");
