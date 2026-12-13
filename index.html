@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#8C8F94">
   <title>LeadPredictor — Campaign calculator</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -39,6 +41,11 @@
     .app-shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; padding: 38px 0 52px; }
 
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 27px; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .chart-export-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .export-button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 8px 11px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 999px; background: #fff; color: #2563eb; font-size: 12px; font-weight: 750; box-shadow: 0 5px 14px rgb(33 52 83 / 12%); cursor: pointer; }
+    .export-button:hover { background: #f4f8ff; }
+    .export-button:disabled { cursor: wait; opacity: .7; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgb(255 255 255 / 24%); border-radius: 14px; background: rgb(59 130 246 / 94%); box-shadow: 0 6px 18px rgb(22 57 113 / 19%); }
     .brand-name { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.5px; }
@@ -120,6 +127,35 @@
     .progress-track { height: 5px; overflow: hidden; margin-top: 18px; border-radius: 999px; background: rgb(255 255 255 / 24%); }
     .progress-bar { width: 0%; height: 100%; border-radius: inherit; background: #fff; transition: width 480ms cubic-bezier(.2,.7,.25,1); }
     .footnote { margin: 14px 0 0; color: rgb(255 255 255 / 73%); font-size: 10px; line-height: 1.6; text-align: right; }
+    #pdf-report {
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 277mm;
+      min-height: 190mm;
+      padding: 12mm;
+      background: #fff;
+      color: #1d2738;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .pdf-header { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 5mm; border-bottom: 1px solid #cbd5e1; }
+    .pdf-header h1 { margin: 0; color: #2563eb; font-size: 24px; }
+    .pdf-header p { margin: 2mm 0 0; color: #64748b; }
+    .pdf-date { color: #64748b; text-align: right; }
+    .pdf-section { margin-top: 5mm; break-inside: avoid; }
+    .pdf-section h2 { margin: 0 0 2.5mm; color: #1d4ed8; font-size: 15px; }
+    .pdf-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .pdf-table th, .pdf-table td { border: 1px solid #cbd5e1; padding: 1.8mm 2mm; text-align: right; }
+    .pdf-table th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+    .pdf-table th:first-child, .pdf-table td:first-child { width: 28mm; text-align: left; }
+    .pdf-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .pdf-summary-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+    .pdf-card { border: 1px solid #cbd5e1; border-radius: 3mm; padding: 3mm; break-inside: avoid; }
+    .pdf-card h3 { margin: 0 0 2mm; color: #475569; font-size: 12px; }
+    .pdf-card-row { display: flex; justify-content: space-between; gap: 3mm; margin-top: 1.2mm; }
+    .pdf-card-row strong { color: #1d4ed8; }
 
     @media (max-width: 760px) {
       .app-shell { width: min(620px, calc(100% - 28px)); padding-top: 26px; }
@@ -241,6 +277,14 @@
           <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite"></div>
         </div>
         <p class="chart-axis-label" data-i18n="peopleCumulative">People (cumulative)</p>
+        <div class="chart-export-actions">
+          <button class="export-button no-export" id="export-pdf" type="button" aria-label="Export data as PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="exportPdf">Export PDF</span>
+          </button>
+        </div>
       </section>
     </section>
 
@@ -319,6 +363,7 @@
       <p class="footnote" data-i18n="footnote">Targets round up to whole people. Monthly milestones are distributed evenly across the campaign.</p>
     </section>
   </main>
+  <section id="pdf-report" aria-hidden="true"></section>
 
   <script>
     (() => {
@@ -345,6 +390,10 @@
         en: {
           brandCaption: "Plan your campaign with confidence",
           liveForecast: "Live forecast",
+          exportPdf: "Export PDF",
+          exportPdfAria: "Export data as PDF",
+          exportPdf: "Export PDF",
+          exportPdfAria: "Export data as PDF",
           campaignInputs: "Campaign inputs",
           campaignDescription: "Set your targets and campaign timeline.",
           language: "Language",
@@ -374,11 +423,25 @@
           month: "month",
           months: "months",
           cumulative: "cumulative",
-          chartAria: "Cumulative monthly prospects, leads, and customers"
+          chartAria: "Cumulative monthly prospects, leads, and customers",
+          pdfTitle: "Campaign forecast report",
+          pdfPeriod: "Campaign period",
+          pdfSummary: "Campaign summary",
+          pdfMonthlySummary: "Monthly forecast summary",
+          pdfMonth: "Month",
+          pdfAssumptions: "Conversion assumptions",
+          pdfGoals: "Campaign targets",
+          pdfGenerated: "Generated",
+          pdfRevenue: "Total revenue",
+          pdfOrderValue: "Average order value",
+          pdfLeadRate: "Lead response rate",
+          pdfProspectRate: "Prospect response rate"
         },
         bg: {
           brandCaption: "Планирай кампаниите си с увереност",
           liveForecast: "Актуална прогноза",
+          exportPdf: "Експорт PDF",
+          exportPdfAria: "Експортиране на данните като PDF",
           campaignInputs: "Параметри на кампанията",
           campaignDescription: "Задайте целите и времето за кампанията.",
           language: "Език",
@@ -392,12 +455,12 @@
           growthForecast: "Месечна прогнозна динамика",
           growthDescription: "Натрупани цели през цялата кампания.",
           prospects: "Потенциални клиенти",
-          leads: "Лийдове",
+          leads: "Потенциални клиенти",
           customers: "Клиенти",
           peopleCumulative: "Хора (натрупано)",
           conversionAssumptions: "Конверсионни предположения",
           conversionDescription: "Настройте процентите, за да видите необходимите цели.",
-          leadResponseRate: "Процент отговорили лийдове",
+          leadResponseRate: "Процент отговорили потенциални клиенти",
           prospectResponseRate: "Процент отговорили потенциални клиенти",
           campaignTargets: "Цели за кампанията",
           targetsDescription: "Необходими за достигане на приходната цел",
@@ -408,7 +471,19 @@
           month: "месец",
           months: "месеца",
           cumulative: "натрупано",
-          chartAria: "Натрупани месечни потенциални клиенти, лийдове и клиенти"
+          chartAria: "Натрупани месечни потенциални клиенти и клиенти",
+          pdfTitle: "Доклад за прогнозата на кампанията",
+          pdfPeriod: "Период на кампанията",
+          pdfSummary: "Обобщение на кампанията",
+          pdfMonthlySummary: "Обобщение по месеците",
+          pdfMonth: "Месец",
+          pdfAssumptions: "Конверсионни предположения",
+          pdfGoals: "Цели за кампанията",
+          pdfGenerated: "Генериран",
+          pdfRevenue: "Общ приход",
+          pdfOrderValue: "Средна с-ст на поръчка",
+          pdfLeadRate: "Процент отговорили потенциални клиенти",
+          pdfProspectRate: "Процент отговорили потенциални клиенти"
         }
       };
 
@@ -419,6 +494,7 @@
           const key = element.dataset.i18n;
           if (copy[key]) element.textContent = copy[key];
         });
+        byId("export-pdf").setAttribute("aria-label", copy.exportPdfAria);
         countFormatter = new Intl.NumberFormat(language === "bg" ? "bg-BG" : "en-US", { maximumFractionDigits: 0 });
         chart.setAttribute("aria-label", copy.chartAria);
       }
@@ -576,6 +652,228 @@
       Object.values(inputs).forEach((input) => {
         input.addEventListener("input", update);
         input.addEventListener("change", update);
+      });
+
+      byId("export-pdf").addEventListener("click", async () => {
+        const button = byId("export-pdf");
+        const language = inputs.language.value;
+        const copy = translations[language] || translations.en;
+        button.disabled = true;
+        const revenue = Math.max(0, Number(inputs.revenue.value) || 0);
+        const orderValue = Math.max(1, Number(inputs.orderValue.value) || 1);
+        const leadRate = Math.max(1, Number(inputs.leadRate.value) || 1);
+        const prospectRate = Math.max(1, Number(inputs.prospectRate.value) || 1);
+        const customers = Math.ceil(revenue / orderValue);
+        const leads = Math.ceil((customers * 100) / leadRate);
+        const prospects = Math.ceil((leads * 100) / prospectRate);
+        const months = elapsedMonths(inputs.startDate.value, inputs.endDate.value);
+        const symbol = currencySymbols[inputs.currency.value] || "$";
+        const dateLocale = language === "bg" ? "bg-BG" : "en-US";
+        const formatDate = (value) => new Intl.DateTimeFormat(dateLocale, {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date(`${value}T12:00:00`));
+        const formatValue = (value) => countFormatter.format(value);
+        const monthLabel = language === "bg" ? "Месец" : "Month";
+        const exportName = language === "bg"
+          ? "Прогноза-на-кампанията.pdf"
+          : "LeadPredictor-campaign.pdf";
+
+        try {
+          if (!window.jspdf?.jsPDF) throw new Error("PDF library unavailable");
+          const monthlyRows = [];
+          for (let index = 1; index <= months; index += 1) {
+            monthlyRows.push({
+              month: `${monthLabel} ${index}`,
+              prospects: formatValue(Math.ceil((prospects * index) / months)),
+              leads: formatValue(Math.ceil((leads * index) / months)),
+              customers: formatValue(Math.ceil((customers * index) / months))
+            });
+          }
+
+          const rowsPerPage = 12;
+          const pageCount = Math.max(1, Math.ceil(monthlyRows.length / rowsPerPage));
+          const pdf = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4", compress: true });
+
+          for (let pageIndex = 0; pageIndex < pageCount; pageIndex += 1) {
+            const canvas = document.createElement("canvas");
+            canvas.width = 1400;
+            canvas.height = 990;
+            const context = canvas.getContext("2d");
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.textBaseline = "top";
+            context.fillStyle = "#1d4ed8";
+            context.font = "700 34px Arial";
+            context.fillText("LeadPredictor", 55, 45);
+            context.fillStyle = "#64748b";
+            context.font = "22px Arial";
+            context.fillText(copy.pdfTitle, 55, 88);
+            context.textAlign = "right";
+            context.font = "16px Arial";
+            context.fillText(`${copy.pdfGenerated}: ${new Intl.DateTimeFormat(dateLocale, { dateStyle: "medium", timeStyle: "short" }).format(new Date())}`, 1345, 60);
+            context.textAlign = "left";
+
+            context.strokeStyle = "#cbd5e1";
+            context.beginPath();
+            context.moveTo(55, 125);
+            context.lineTo(1345, 125);
+            context.stroke();
+
+            context.fillStyle = "#1d4ed8";
+            context.font = "700 26px Arial";
+            context.fillText(copy.growthForecast, 55, 150);
+
+            const columns = [55, 280, 630, 980];
+            const columnWidths = [225, 350, 350, 365];
+            const tableTop = 205;
+            const headerHeight = 52;
+            const rowHeight = 42;
+            context.fillStyle = "#eff6ff";
+            context.fillRect(columns[0], tableTop, columnWidths[0] + columnWidths[1] + columnWidths[2] + columnWidths[3], headerHeight);
+            context.font = "700 18px Arial";
+            context.fillStyle = "#1e3a8a";
+            const headers = [copy.pdfMonth, copy.prospects, copy.leads, copy.customers];
+            headers.forEach((header, index) => {
+              context.textAlign = "left";
+              const headerWords = String(header).split(" ");
+              const headerLines = [];
+              let headerLine = "";
+              headerWords.forEach((word) => {
+                const testLine = headerLine ? `${headerLine} ${word}` : word;
+                if (context.measureText(testLine).width <= columnWidths[index] - 28) {
+                  headerLine = testLine;
+                } else {
+                  if (headerLine) headerLines.push(headerLine);
+                  headerLine = word;
+                }
+              });
+              if (headerLine) headerLines.push(headerLine);
+              headerLines.slice(0, 2).forEach((line, lineIndex) => {
+                context.fillText(line, columns[index] + 14, tableTop + 12 + lineIndex * 18);
+              });
+            });
+
+            const startRow = pageIndex * rowsPerPage;
+            const pageRows = monthlyRows.slice(startRow, startRow + rowsPerPage);
+            context.font = "18px Arial";
+            pageRows.forEach((row, rowIndex) => {
+              const y = tableTop + headerHeight + rowIndex * rowHeight;
+              context.fillStyle = rowIndex % 2 === 0 ? "#ffffff" : "#f8fafc";
+              context.fillRect(columns[0], y, columnWidths[0] + columnWidths[1] + columnWidths[2] + columnWidths[3], rowHeight);
+              context.fillStyle = "#1d2738";
+              context.fillText(row.month, columns[0] + 14, y + 11);
+              context.textAlign = "right";
+              context.fillText(row.prospects, columns[1] + columnWidths[1] - 14, y + 11);
+              context.fillText(row.leads, columns[2] + columnWidths[2] - 14, y + 11);
+              context.fillText(row.customers, columns[3] + columnWidths[3] - 14, y + 11);
+              context.textAlign = "left";
+            });
+
+            context.strokeStyle = "#cbd5e1";
+            context.lineWidth = 1;
+            for (let column = 0; column <= 4; column += 1) {
+              const x = column === 0 ? columns[0] : columns[column - 1] + columnWidths[column - 1];
+              context.beginPath();
+              context.moveTo(x, tableTop);
+              context.lineTo(x, tableTop + headerHeight + pageRows.length * rowHeight);
+              context.stroke();
+            }
+
+            if (pageIndex === pageCount - 1) {
+              const summaryY = 775;
+              const cardWidth = 410;
+              const cardGap = 30;
+              const cards = [
+                {
+                  title: copy.pdfPeriod,
+                  lines: [
+                    [copy.campaignStart, formatDate(inputs.startDate.value)],
+                    [copy.campaignEnd, formatDate(inputs.endDate.value)],
+                    [copy.months, formatValue(months)],
+                    [copy.pdfRevenue, `${symbol}${formatValue(revenue)}`]
+                  ]
+                },
+                {
+                  title: copy.pdfAssumptions,
+                  lines: [
+                    [copy.pdfLeadRate, `${leadRate.toFixed(2)}%`],
+                    [copy.pdfProspectRate, `${prospectRate.toFixed(2)}%`],
+                    [copy.pdfOrderValue, `${symbol}${formatValue(orderValue)}`]
+                  ]
+                },
+                {
+                  title: copy.pdfGoals,
+                  lines: [
+                    [copy.prospects, formatValue(prospects)],
+                    [copy.leads, formatValue(leads)],
+                    [copy.customers, formatValue(customers)]
+                  ]
+                }
+              ];
+
+              cards.forEach((card, cardIndex) => {
+                const x = 55 + cardIndex * (cardWidth + cardGap);
+                context.fillStyle = "#ffffff";
+                context.strokeStyle = "#cbd5e1";
+                context.fillRect(x, summaryY, cardWidth, 175);
+                context.strokeRect(x, summaryY, cardWidth, 175);
+                context.fillStyle = "#1d4ed8";
+                context.font = "700 18px Arial";
+                context.textAlign = "left";
+                context.fillText(card.title, x + 20, summaryY + 18);
+                context.font = "14px Arial";
+                card.lines.forEach((line, lineIndex) => {
+                  const y = summaryY + 58 + lineIndex * 34;
+                  const availableLabelWidth = cardWidth - 145;
+                  const words = String(line[0]).split(" ");
+                  const labelLines = [];
+                  let labelLine = "";
+                  words.forEach((word) => {
+                    const testLine = labelLine ? `${labelLine} ${word}` : word;
+                    if (context.measureText(testLine).width <= availableLabelWidth) {
+                      labelLine = testLine;
+                    } else {
+                      if (labelLine) labelLines.push(labelLine);
+                      labelLine = word;
+                    }
+                  });
+                  if (labelLine) labelLines.push(labelLine);
+                  if (labelLines.length > 2) {
+                    labelLines.splice(2);
+                    labelLines[1] = `${labelLines[1].slice(0, -1)}...`;
+                  }
+                  context.fillStyle = "#475569";
+                  context.textAlign = "left";
+                  labelLines.forEach((labelLineText, labelIndex) => {
+                    context.fillText(labelLineText, x + 20, y + labelIndex * 16);
+                  });
+                  context.fillStyle = "#1d4ed8";
+                  context.textAlign = "right";
+                  context.fillText(line[1], x + cardWidth - 20, y);
+                });
+              });
+            }
+
+            if (pageIndex > 0) pdf.addPage("a4", "landscape");
+            pdf.addImage(canvas.toDataURL("image/jpeg", 0.98), "JPEG", 0, 0, 297, 210, undefined, "FAST");
+          }
+
+          const pdfBlob = pdf.output("blob");
+          window.__leadPredictorPdfSize = pdfBlob.size;
+          const downloadUrl = URL.createObjectURL(pdfBlob);
+          const downloadLink = document.createElement("a");
+          downloadLink.href = downloadUrl;
+          downloadLink.download = exportName;
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          downloadLink.remove();
+          setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+        } finally {
+          button.disabled = false;
+          if (button.querySelector("span")) button.querySelector("span").textContent = copy.exportPdf;
+        }
       });
 
       update();
