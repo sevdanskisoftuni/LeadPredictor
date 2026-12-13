@@ -163,18 +163,18 @@
         </div>
         <div>
           <h1 class="brand-name">LeadPredictor</h1>
-          <p class="brand-caption">Plan your campaign with confidence</p>
+          <p class="brand-caption" data-i18n="brandCaption">Plan your campaign with confidence</p>
         </div>
       </div>
-      <div class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live forecast</div>
+      <div class="live-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="liveForecast">Live forecast</span></div>
     </header>
 
     <section class="main-grid" aria-label="Campaign setup and growth forecast">
       <section class="panel" aria-labelledby="campaign-title">
         <div class="panel-heading">
           <div>
-            <h2 id="campaign-title">Campaign inputs</h2>
-            <p>Set your targets and campaign timeline.</p>
+            <h2 id="campaign-title" data-i18n="campaignInputs">Campaign inputs</h2>
+            <p data-i18n="campaignDescription">Set your targets and campaign timeline.</p>
           </div>
           <svg class="section-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5 4h14l-5.3 6v5.1L10.3 17v-7L5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -182,14 +182,14 @@
         </div>
         <div class="field-grid">
           <div class="field">
-            <label for="language">Language</label>
+            <label for="language" data-i18n="language">Language</label>
             <select class="control" id="language" aria-label="Language">
-              <option value="en">English</option>
-              <option value="bg">Bulgarian</option>
+              <option value="en" data-i18n="english">English</option>
+              <option value="bg" data-i18n="bulgarian">Bulgarian</option>
             </select>
           </div>
           <div class="field">
-            <label for="currency">Currency</label>
+            <label for="currency" data-i18n="currency">Currency</label>
             <select class="control" id="currency">
               <option value="USD">$ US Dollar</option>
               <option value="EUR">€ Euro</option>
@@ -197,22 +197,22 @@
             </select>
           </div>
           <div class="field">
-            <label for="start-date">Campaign start</label>
+            <label for="start-date" data-i18n="campaignStart">Campaign start</label>
             <input class="control" id="start-date" type="date" value="2026-05-08">
           </div>
           <div class="field">
-            <label for="end-date">Campaign end</label>
+            <label for="end-date" data-i18n="campaignEnd">Campaign end</label>
             <input class="control" id="end-date" type="date" value="2026-11-04">
           </div>
           <div class="field">
-            <label for="revenue">Total revenue</label>
+            <label for="revenue" data-i18n="totalRevenue">Total revenue</label>
             <div class="input-wrap">
               <span class="input-prefix" id="revenue-symbol">$</span>
               <input id="revenue" type="number" min="0" step="100" value="10000" inputmode="decimal" aria-label="Total revenue">
             </div>
           </div>
           <div class="field">
-            <label for="order-value">Avg. order value</label>
+            <label for="order-value" data-i18n="averageOrderValue">Avg. order value</label>
             <div class="input-wrap">
               <span class="input-prefix" id="order-symbol">$</span>
               <input id="order-value" type="number" min="1" step="50" value="1000" inputmode="decimal" aria-label="Average order value">
@@ -224,15 +224,15 @@
       <section class="panel chart-panel" aria-labelledby="chart-title">
         <div class="panel-heading chart-heading">
           <div>
-            <h2 id="chart-title">Monthly growth forecast</h2>
-            <p>Cumulative targets across your campaign.</p>
+            <h2 id="chart-title" data-i18n="growthForecast">Monthly growth forecast</h2>
+            <p data-i18n="growthDescription">Cumulative targets across your campaign.</p>
           </div>
           <span class="month-count" id="month-count">6 months</span>
         </div>
         <div class="chart-legend" aria-label="Chart legend">
-          <span class="legend-item"><span class="legend-swatch" style="background:#fff"></span>Prospects</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#ffe58a"></span>Leads</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#9caf62"></span>Customers</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#fff"></span><span data-i18n="prospects">Prospects</span></span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ffe58a"></span><span data-i18n="leads">Leads</span></span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#9caf62"></span><span data-i18n="customers">Customers</span></span>
         </div>
         <div class="chart-frame">
           <svg id="growth-chart" viewBox="0 0 620 212" role="img" aria-label="Cumulative monthly prospects, leads, and customers">
@@ -241,15 +241,15 @@
           </svg>
           <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite"></div>
         </div>
-        <p class="chart-axis-label">People (cumulative)</p>
+        <p class="chart-axis-label" data-i18n="peopleCumulative">People (cumulative)</p>
       </section>
     </section>
 
     <section class="panel rates-panel" aria-labelledby="rates-title">
       <div class="panel-heading rates-header">
         <div>
-          <h2 id="rates-title">Conversion assumptions</h2>
-          <p>Fine-tune your funnel rates to see what it takes.</p>
+          <h2 id="rates-title" data-i18n="conversionAssumptions">Conversion assumptions</h2>
+          <p data-i18n="conversionDescription">Fine-tune your funnel rates to see what it takes.</p>
         </div>
         <svg class="section-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M4 7h16M4 17h16M8 4v6m8 7v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -260,7 +260,7 @@
       <div class="sliders-grid">
         <div class="slider-field">
           <div class="slider-topline">
-            <label class="slider-label" for="lead-rate">Lead response rate</label>
+            <label class="slider-label" for="lead-rate" data-i18n="leadResponseRate">Lead response rate</label>
             <output class="slider-value" id="lead-rate-value" for="lead-rate">40.00%</output>
           </div>
           <input id="lead-rate" type="range" min="1" max="100" step="0.01" value="40" aria-label="Lead response rate">
@@ -268,7 +268,7 @@
         </div>
         <div class="slider-field">
           <div class="slider-topline">
-            <label class="slider-label" for="prospect-rate">Prospect response rate</label>
+            <label class="slider-label" for="prospect-rate" data-i18n="prospectResponseRate">Prospect response rate</label>
             <output class="slider-value" id="prospect-rate-value" for="prospect-rate">20.00%</output>
           </div>
           <input id="prospect-rate" type="range" min="1" max="100" step="0.01" value="20" aria-label="Prospect response rate">
@@ -279,45 +279,45 @@
 
     <section class="results-section" aria-labelledby="results-title">
       <div class="results-heading">
-        <h2 id="results-title">Your campaign targets</h2>
-        <p>Required to reach your revenue goal</p>
+        <h2 id="results-title" data-i18n="campaignTargets">Your campaign targets</h2>
+        <p data-i18n="targetsDescription">Required to reach your revenue goal</p>
       </div>
       <div class="results-grid" aria-live="polite" aria-atomic="false">
         <article class="result-card">
           <div class="result-topline">
-            <span class="result-label">Prospects</span>
+            <span class="result-label" data-i18n="prospects">Prospects</span>
             <span class="result-badge">100%</span>
           </div>
           <strong class="result-number" id="prospects-total">125</strong>
-          <span class="result-caption">people to reach</span>
+          <span class="result-caption" data-i18n="peopleToReach">people to reach</span>
           <div class="progress-track" role="progressbar" aria-label="Prospects relative volume" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-bar" id="prospects-progress"></div>
           </div>
         </article>
         <article class="result-card">
           <div class="result-topline">
-            <span class="result-label">Leads</span>
+            <span class="result-label" data-i18n="leads">Leads</span>
             <span class="result-badge" id="leads-badge">20.00%</span>
           </div>
           <strong class="result-number" id="leads-total">25</strong>
-          <span class="result-caption">qualified prospects</span>
+          <span class="result-caption" data-i18n="qualifiedProspects">qualified prospects</span>
           <div class="progress-track" id="leads-track" role="progressbar" aria-label="Leads as a percentage of prospects" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-bar" id="leads-progress"></div>
           </div>
         </article>
         <article class="result-card">
           <div class="result-topline">
-            <span class="result-label">Customers</span>
+            <span class="result-label" data-i18n="customers">Customers</span>
             <span class="result-badge" id="customers-badge">8.00%</span>
           </div>
           <strong class="result-number" id="customers-total">10</strong>
-          <span class="result-caption">to hit your revenue goal</span>
+          <span class="result-caption" data-i18n="toHitRevenueGoal">to hit your revenue goal</span>
           <div class="progress-track" id="customers-track" role="progressbar" aria-label="Customers as a percentage of prospects" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-bar" id="customers-progress"></div>
           </div>
         </article>
       </div>
-      <p class="footnote">Targets round up to whole people. Monthly milestones are distributed evenly across the campaign.</p>
+      <p class="footnote" data-i18n="footnote">Targets round up to whole people. Monthly milestones are distributed evenly across the campaign.</p>
     </section>
   </main>
 
@@ -325,6 +325,7 @@
     (() => {
       const byId = (id) => document.getElementById(id);
       const inputs = {
+        language: byId("language"),
         startDate: byId("start-date"),
         endDate: byId("end-date"),
         revenue: byId("revenue"),
@@ -333,7 +334,7 @@
         leadRate: byId("lead-rate"),
         prospectRate: byId("prospect-rate")
       };
-      const countFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+      let countFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
       const currencySymbols = { USD: "$", EUR: "€", BGN: "лв." };
       const numberAnimations = new Map();
       const chart = byId("growth-chart");
@@ -341,6 +342,87 @@
       const chartWidth = 620;
       const chartHeight = 212;
       const chartMargin = { left: 47, right: 12, top: 10, bottom: 24 };
+      const translations = {
+        en: {
+          brandCaption: "Plan your campaign with confidence",
+          liveForecast: "Live forecast",
+          campaignInputs: "Campaign inputs",
+          campaignDescription: "Set your targets and campaign timeline.",
+          language: "Language",
+          english: "English",
+          bulgarian: "Bulgarian",
+          currency: "Currency",
+          campaignStart: "Campaign start",
+          campaignEnd: "Campaign end",
+          totalRevenue: "Total revenue",
+          averageOrderValue: "Avg. order value",
+          growthForecast: "Monthly growth forecast",
+          growthDescription: "Cumulative targets across your campaign.",
+          prospects: "Prospects",
+          leads: "Leads",
+          customers: "Customers",
+          peopleCumulative: "People (cumulative)",
+          conversionAssumptions: "Conversion assumptions",
+          conversionDescription: "Fine-tune your funnel rates to see what it takes.",
+          leadResponseRate: "Lead response rate",
+          prospectResponseRate: "Prospect response rate",
+          campaignTargets: "Your campaign targets",
+          targetsDescription: "Required to reach your revenue goal",
+          peopleToReach: "people to reach",
+          qualifiedProspects: "qualified prospects",
+          toHitRevenueGoal: "to hit your revenue goal",
+          footnote: "Targets round up to whole people. Monthly milestones are distributed evenly across the campaign.",
+          month: "month",
+          months: "months",
+          cumulative: "cumulative",
+          chartAria: "Cumulative monthly prospects, leads, and customers"
+        },
+        bg: {
+          brandCaption: "Планирай кампаниите си с увереност",
+          liveForecast: "Актуална прогноза",
+          campaignInputs: "Параметри на кампанията",
+          campaignDescription: "Задайте целите и времето за кампанията.",
+          language: "Език",
+          english: "Английски",
+          bulgarian: "Български",
+          currency: "Валута",
+          campaignStart: "Начало на кампанията",
+          campaignEnd: "Край на кампанията",
+          totalRevenue: "Общ приход",
+          averageOrderValue: "Средна стойност на поръчка",
+          growthForecast: "Месечна прогнозна динамика",
+          growthDescription: "Натрупани цели през цялата кампания.",
+          prospects: "Потенциални клиенти",
+          leads: "Лийдове",
+          customers: "Клиенти",
+          peopleCumulative: "Хора (натрупано)",
+          conversionAssumptions: "Конверсионни предположения",
+          conversionDescription: "Настройте процентите, за да видите необходимите цели.",
+          leadResponseRate: "Процент отговорили лийдове",
+          prospectResponseRate: "Процент отговорили потенциални клиенти",
+          campaignTargets: "Цели за кампанията",
+          targetsDescription: "Необходими за достигане на приходната цел",
+          peopleToReach: "хора за достигане",
+          qualifiedProspects: "квалифицирани потенциални клиенти",
+          toHitRevenueGoal: "за достигане на приходната цел",
+          footnote: "Целите се закръгляват нагоре до цели хора. Месечните етапи са разпределени равномерно през кампанията.",
+          month: "месец",
+          months: "месеца",
+          cumulative: "натрупано",
+          chartAria: "Натрупани месечни потенциални клиенти, лийдове и клиенти"
+        }
+      };
+
+      function translatePage(language) {
+        const copy = translations[language] || translations.en;
+        document.documentElement.lang = language;
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          if (copy[key]) element.textContent = copy[key];
+        });
+        countFormatter = new Intl.NumberFormat(language === "bg" ? "bg-BG" : "en-US", { maximumFractionDigits: 0 });
+        chart.setAttribute("aria-label", copy.chartAria);
+      }
 
       function elapsedMonths(startValue, endValue) {
         const start = new Date(`${startValue}T12:00:00`);
@@ -373,6 +455,7 @@
       }
 
       function drawChart(prospects, leads, customers, months) {
+        const copy = translations[inputs.language.value] || translations.en;
         const gridGroup = byId("chart-grid");
         const barsGroup = byId("chart-bars");
         const plotWidth = chartWidth - chartMargin.left - chartMargin.right;
@@ -399,7 +482,7 @@
           const barHeight = Math.max(4, Math.min(13, rowHeight * 0.52));
           const center = y - barHeight / 2;
           const width = (value) => Math.max(value > 0 ? 2 : 0, (value / maximum) * plotWidth);
-          const aria = `Month ${monthNumber}: ${countFormatter.format(monthProspects)} prospects, ${countFormatter.format(monthLeads)} leads, ${countFormatter.format(monthCustomers)} customers`;
+          const aria = `${copy.month} ${monthNumber}: ${countFormatter.format(monthProspects)} ${copy.prospects.toLowerCase()}, ${countFormatter.format(monthLeads)} ${copy.leads.toLowerCase()}, ${countFormatter.format(monthCustomers)} ${copy.customers.toLowerCase()}`;
 
           barsMarkup += `<text class="chart-month-text" x="${chartMargin.left - 10}" y="${y + 4}" text-anchor="end">M${monthNumber}</text>`;
           barsMarkup += `<rect class="prospect-bar" x="${chartMargin.left}" y="${center}" width="${width(monthProspects)}" height="${barHeight}" rx="4"></rect>`;
@@ -410,7 +493,7 @@
 
         gridGroup.innerHTML = gridMarkup;
         barsGroup.innerHTML = barsMarkup;
-        byId("month-count").textContent = `${months} ${months === 1 ? "month" : "months"}`;
+        byId("month-count").textContent = `${countFormatter.format(months)} ${months === 1 ? copy.month : copy.months}`;
 
         barsGroup.querySelectorAll(".chart-hit-area").forEach((row) => {
           row.addEventListener("pointerenter", (event) => showTooltip(event, row));
@@ -422,11 +505,12 @@
       }
 
       function showTooltip(event, row) {
+        const copy = translations[inputs.language.value] || translations.en;
         tooltip.innerHTML =
-          `<div class="tooltip-title">Month ${row.dataset.month} · cumulative</div>` +
-          `<div class="tooltip-row"><span>Prospects</span><span class="tooltip-value">${countFormatter.format(Number(row.dataset.prospects))}</span></div>` +
-          `<div class="tooltip-row"><span>Leads</span><span class="tooltip-value">${countFormatter.format(Number(row.dataset.leads))}</span></div>` +
-          `<div class="tooltip-row"><span>Customers</span><span class="tooltip-value">${countFormatter.format(Number(row.dataset.customers))}</span></div>`;
+          `<div class="tooltip-title">${copy.month} ${row.dataset.month} · ${copy.cumulative}</div>` +
+          `<div class="tooltip-row"><span>${copy.prospects}</span><span class="tooltip-value">${countFormatter.format(Number(row.dataset.prospects))}</span></div>` +
+          `<div class="tooltip-row"><span>${copy.leads}</span><span class="tooltip-value">${countFormatter.format(Number(row.dataset.leads))}</span></div>` +
+          `<div class="tooltip-row"><span>${copy.customers}</span><span class="tooltip-value">${countFormatter.format(Number(row.dataset.customers))}</span></div>`;
         tooltip.classList.add("is-visible");
         if (event) positionTooltip(event);
         else {
@@ -453,6 +537,7 @@
       }
 
       function update() {
+        translatePage(inputs.language.value);
         const revenueInput = Number(inputs.revenue.value);
         const orderInput = Number(inputs.orderValue.value);
         const revenue = Number.isFinite(revenueInput) ? Math.max(0, revenueInput) : 0;
