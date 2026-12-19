@@ -50,6 +50,9 @@
     .export-button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 8px 11px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 999px; background: #fff; color: #2563eb; font-size: 12px; font-weight: 750; box-shadow: 0 5px 14px rgb(33 52 83 / 12%); cursor: pointer; }
     .export-button:hover { background: #f4f8ff; }
     .export-button:disabled { cursor: wait; opacity: .7; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 8px 11px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 999px; background: rgb(39 47 59 / 13%); color: #fff; font-size: 12px; font-weight: 650; cursor: pointer; box-shadow: 0 5px 14px rgb(33 52 83 / 10%); }
+    .theme-toggle:hover { background: rgb(39 47 59 / 22%); }
+    .theme-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgb(255 255 255 / 24%); border-radius: 14px; background: rgb(59 130 246 / 94%); box-shadow: 0 6px 18px rgb(22 57 113 / 19%); }
     .brand-name { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.5px; }
@@ -189,6 +192,73 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
+
+    html[data-theme="concrete"] body {
+      background-color: #c4c3bf;
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgb(255 255 255 / 22%), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgb(80 82 80 / 12%), transparent 38%),
+        repeating-linear-gradient(117deg, transparent 0 3px, rgb(60 62 60 / 3%) 3px 4px);
+    }
+    html[data-theme="concrete"] .panel,
+    html[data-theme="concrete"] .result-card {
+      background: linear-gradient(145deg, #c9c8c4, #aeb0ad);
+      border-color: rgb(255 255 255 / 31%);
+      box-shadow: 0 12px 30px rgb(52 54 53 / 15%), inset 0 1px rgb(255 255 255 / 28%);
+      color: #343636;
+    }
+    html[data-theme="concrete"] .brand-icon { background: #a7a9a6; }
+    html[data-theme="concrete"] .theme-toggle,
+    html[data-theme="concrete"] .export-button {
+      background: #f3f3ef;
+      color: #515352;
+      border-color: rgb(81 83 82 / 18%);
+    }
+    html[data-theme="concrete"] .theme-toggle:hover,
+    html[data-theme="concrete"] .export-button:hover { background: #fff; }
+    html[data-theme="concrete"] .theme-toggle:focus-visible { outline-color: #515352; }
+    html[data-theme="concrete"] .brand-caption,
+    html[data-theme="concrete"] .brand-name,
+    html[data-theme="concrete"] .panel-heading p,
+    html[data-theme="concrete"] .field label,
+    html[data-theme="concrete"] .input-prefix,
+    html[data-theme="concrete"] .chart-legend,
+    html[data-theme="concrete"] .chart-axis-label,
+    html[data-theme="concrete"] .slider-label,
+    html[data-theme="concrete"] .slider-scale,
+    html[data-theme="concrete"] .result-label,
+    html[data-theme="concrete"] .result-caption,
+    html[data-theme="concrete"] .results-heading h2,
+    html[data-theme="concrete"] .results-heading p,
+    html[data-theme="concrete"] .footnote,
+    html[data-theme="concrete"] .section-icon { color: rgb(52 54 54 / 79%); }
+    html[data-theme="concrete"] .control,
+    html[data-theme="concrete"] .input-wrap {
+      background: rgb(255 255 255 / 31%);
+      border-color: rgb(255 255 255 / 43%);
+      color: #343636;
+    }
+    html[data-theme="concrete"] .control:focus,
+    html[data-theme="concrete"] .input-wrap:focus-within {
+      background: rgb(255 255 255 / 45%);
+      border-color: rgb(255 255 255 / 78%);
+    }
+    html[data-theme="concrete"] .input-wrap input { color: #343636; }
+    html[data-theme="concrete"] input::placeholder { color: rgb(52 54 54 / 58%); }
+    html[data-theme="concrete"] .month-count,
+    html[data-theme="concrete"] .result-badge { color: #343636; border-color: rgb(52 54 54 / 24%); background: rgb(255 255 255 / 22%); }
+    html[data-theme="concrete"] .chart-gridline { stroke: rgb(52 54 54 / 18%); }
+    html[data-theme="concrete"] .chart-axis-text,
+    html[data-theme="concrete"] .chart-month-text { fill: #343636; }
+    html[data-theme="concrete"] .chart-tooltip { background: #626461; }
+    html[data-theme="concrete"] .chart-summary-notice { color: #4f451e; }
+    html[data-theme="concrete"] input[type="range"] { background: rgb(52 54 54 / 24%); }
+    html[data-theme="concrete"] input[type="range"]::-webkit-slider-thumb { background: #626461; }
+    html[data-theme="concrete"] input[type="range"]::-moz-range-thumb { background: #626461; }
+    html[data-theme="concrete"] .result-number,
+    html[data-theme="concrete"] .slider-value { color: #343636; }
+    html[data-theme="concrete"] .progress-track { background: rgb(52 54 54 / 22%); }
+    html[data-theme="concrete"] .progress-bar { background: #343636; }
   </style>
 </head>
 <body>
@@ -206,7 +276,15 @@
           <p class="brand-caption" data-i18n="brandCaption">Plan your campaign with confidence</p>
         </div>
       </div>
-      <div class="live-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="liveForecast">Live forecast</span></div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to concrete theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3a9 9 0 1 0 9 9c0-1.1-.9-2-2-2h-1.2c-.9 0-1.7-.8-1.7-1.7 0-.4.1-.8.4-1.1.4-.4.6-.9.6-1.5A2.7 2.7 0 0 0 14.4 3H12Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="7.5" cy="11.5" r="1" fill="currentColor"/>
+          <circle cx="9.5" cy="7.5" r="1" fill="currentColor"/>
+          <circle cx="14" cy="7" r="1" fill="currentColor"/>
+        </svg>
+        <span id="theme-toggle-label">Concrete theme</span>
+      </button>
     </header>
 
     <section class="main-grid" aria-label="Campaign setup and growth forecast">
@@ -401,6 +479,10 @@
         en: {
           brandCaption: "Plan your campaign with confidence",
           liveForecast: "Live forecast",
+          themeConcrete: "Concrete theme",
+          themePrimary: "Blue theme",
+          themeConcreteAria: "Switch to concrete theme",
+          themePrimaryAria: "Switch to primary blue theme",
           exportPdf: "Export PDF",
           exportPdfAria: "Export data as PDF",
           exportPdf: "Export PDF",
@@ -452,6 +534,10 @@
         bg: {
           brandCaption: "Планирай кампаниите си с увереност",
           liveForecast: "Актуална прогноза",
+          themeConcrete: "Бетонна тема",
+          themePrimary: "Основна тема",
+          themeConcreteAria: "Превключване към бетонна тема",
+          themePrimaryAria: "Превключване към основна синя тема",
           exportPdf: "Експорт PDF",
           exportPdfAria: "Експортиране на данните като PDF",
           campaignInputs: "Параметри на кампанията",
@@ -510,6 +596,22 @@
         byId("export-pdf").setAttribute("aria-label", copy.exportPdfAria);
         countFormatter = new Intl.NumberFormat(language === "bg" ? "bg-BG" : "en-US", { maximumFractionDigits: 0 });
         chart.setAttribute("aria-label", copy.chartAria);
+        updateThemeButton();
+      }
+
+      function updateThemeButton() {
+        const copy = translations[inputs.language.value] || translations.en;
+        const isConcrete = document.documentElement.dataset.theme === "concrete";
+        byId("theme-toggle-label").textContent = isConcrete ? copy.themePrimary : copy.themeConcrete;
+        byId("theme-toggle").setAttribute("aria-label", isConcrete ? copy.themePrimaryAria : copy.themeConcreteAria);
+        byId("theme-toggle").setAttribute("aria-pressed", String(isConcrete));
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        const themeColor = theme === "concrete" ? "#c4c3bf" : "#8c8f94";
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", themeColor);
+        updateThemeButton();
       }
 
       function toLocalDateValue(date) {
@@ -681,6 +783,11 @@
       Object.values(inputs).forEach((input) => {
         input.addEventListener("input", update);
         input.addEventListener("change", update);
+      });
+
+      byId("theme-toggle").addEventListener("click", () => {
+        const nextTheme = document.documentElement.dataset.theme === "concrete" ? "primary" : "concrete";
+        applyTheme(nextTheme);
       });
 
       inputs.startDate.value = toLocalDateValue(new Date());
@@ -912,6 +1019,7 @@
         }
       });
 
+      applyTheme("primary");
       update();
     })();
   </script>
